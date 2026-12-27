@@ -9,6 +9,9 @@ RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# NEXT_PUBLIC_* 값은 빌드 시점에 번들에 포함되므로 빌드 인자로 받는다
+ARG NEXT_PUBLIC_CARTO_API_KEY
+ENV NEXT_PUBLIC_CARTO_API_KEY=$NEXT_PUBLIC_CARTO_API_KEY
 RUN npm run build
 
 FROM base AS runner

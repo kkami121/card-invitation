@@ -30,6 +30,15 @@ function markerColor(n: number) {
   return MARKER_COLORS[(n - 1) % MARKER_COLORS.length];
 }
 
+/**
+ * CARTO 베이스맵은 API 키가 필요합니다. 키가 없으면 "API KEY REQUIRED" 워터마크 타일이 내려옵니다.
+ * 키에 허용 도메인이 등록되어 있으면, 그 외 도메인(Referer)에서 온 타일 요청은 403으로 거절됩니다.
+ */
+const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY ?? "";
+const CARTO_TILE_URL =
+  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" +
+  (CARTO_API_KEY ? `?key=${encodeURIComponent(CARTO_API_KEY)}` : "");
+
 function loadLeaflet(): Promise<typeof window.L> {
   return new Promise((resolve) => {
     if (typeof window !== "undefined" && window.L) {
@@ -119,7 +128,10 @@ export default function MapView({ invitationId, myUserId, creatorUserId, eventDa
     loadLeaflet().then((L) => {
       if (destroyed || !containerRef.current || mapRef.current) return;
       const map = L.map(containerRef.current, { zoomControl: false, attributionControl: false });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      if (!CARTO_API_KEY) {
+        console.warn("[MapView] NEXT_PUBLIC_CARTO_API_KEY가 설정되지 않아 지도에 워터마크가 표시됩니다.");
+      }
+      L.tileLayer(CARTO_TILE_URL, {
         maxZoom: 19,
         subdomains: "abcd",
       }).addTo(map);

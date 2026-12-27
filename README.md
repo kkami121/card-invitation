@@ -4,6 +4,10 @@
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript) ![Node](https://img.shields.io/badge/Node.js-20-339933?logo=node.js) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker)
 
+<p align="center">
+  <img src="docs/images/hero.png" alt="card-invitation 메인 이미지: 만들기 → 수락하기 → 확인하기 → 실시간 위치" width="100%">
+</p>
+
 초대장 작성 → 링크 공유 → 장난스러운 수락 과정 → 결과 확인의 흐름으로 동작하는 풀스택 Next.js 앱입니다.  
 데이터베이스 없이 파일 시스템만으로 운영되며, Docker + Caddy 기반으로 배포됩니다.
 
@@ -43,6 +47,18 @@
 4. 받는 사람은 수락 페이지에서 장난스러운 "아니요" 인터랙션을 경험합니다.
 5. "네"를 누르면 수락 이벤트가 서버에 기록되고 `/result` 페이지로 이동합니다.
 6. 결과 페이지에서 완성된 초대장 카드를 확인합니다.
+
+### 단계별 화면
+
+| ① 초대장 작성 | ② 테마 전환 | ③ 링크 공유 |
+| :---: | :---: | :---: |
+| <img src="docs/images/step-01-create.png" alt="초대장 작성 화면" width="240"> | <img src="docs/images/step-02-theme.png" alt="테마 전환 화면" width="240"> | <img src="docs/images/step-03-share.png" alt="초대 링크 공유 모달" width="240"> |
+| 테마·문구·날짜·시간·장소·사진을 카드 위에서 바로 편집 | 좌우 스와이프 또는 화살표로 11가지 테마 전환 | "초대장 보내기" 후 링크 복사 / 공유 / 미리보기 |
+
+| ④ 초대 수락 | ⑤ 도망가는 "아니요" | ⑥ 결과 확인 |
+| :---: | :---: | :---: |
+| <img src="docs/images/step-04-accept.png" alt="초대 수락 화면" width="240"> | <img src="docs/images/runaway-no.gif" alt="아니요 버튼이 커서를 피해 도망가는 GIF" width="240"> | <img src="docs/images/step-05-result.png" alt="수락 후 결과 카드 화면" width="240"> |
+| 받는 사람에게 "네 / 아니요" 선택지 표시 | "아니요"에 다가가면 버튼이 도망 → 결국 "네"를 누르게 됨 | 수락 후 완성된 초대장 카드 확인 |
 
 이 프로젝트의 핵심은 "초대장 생성" 그 자체보다도 **"수락 과정의 재미"** 와 **"공유 가능한 링크 흐름"** 에 있습니다.
 
@@ -112,6 +128,11 @@ npm run dev
 - `/api/uploads/{filename}` URL로 치환
 
 ### 3.3 장난스러운 수락 인터랙션
+
+<p align="center">
+  <img src="docs/images/runaway-no.gif" alt="아니요 버튼이 커서를 피해 도망가는 모습" width="320">
+  <br><sub>기본 모드(<code>accept1</code>): "아니요"에 마우스를 올리거나 터치하면 버튼이 카드 안에서 랜덤 위치로 도망갑니다.</sub>
+</p>
 
 "아니요" 버튼의 동작 모드는 4가지가 정의되어 있습니다.
 
@@ -202,6 +223,7 @@ card-invitation/
 │  ├─ theme-images/                        # 기본 테마 이미지
 │  └─ uploads/                            # 업로드 이미지 저장 위치
 ├─ data/                                  # JSON 데이터 저장 위치
+├─ docs/images/                           # README용 스크린샷 / GIF
 ├─ next.config.mjs                        # standalone 빌드 설정
 ├─ Dockerfile                             # 프로덕션 이미지 (멀티스테이지)
 ├─ Dockerfile.dev                         # 개발용 이미지
@@ -556,6 +578,7 @@ cp .env.example .env
 | `NEXT_PUBLIC_TOP_AD_LINK_URL` | 배너 클릭 시 이동할 링크 |
 | `NEXT_PUBLIC_TOP_AD_ALT` | 배너 대체 텍스트 |
 | `NEXT_PUBLIC_AD_CONTACT_EMAIL` | 광고 문의 이메일 |
+| `NEXT_PUBLIC_CARTO_API_KEY` | 실시간 지도용 CARTO 베이스맵 API 키 ([발급](https://carto.com/basemaps/apikey)). 없으면 지도에 "API KEY REQUIRED" 워터마크 표시 |
 
 > `NEXT_PUBLIC_*` 변수는 **빌드 시점에 번들에 포함**됩니다.  
 > Docker 환경에서는 `docker compose up --build` 시 `.env` 값이 반영됩니다.

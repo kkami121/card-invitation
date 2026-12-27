@@ -31,7 +31,7 @@ function getDatePartOrder(locale: string): Array<"year" | "month" | "day"> {
       );
 
     // 중복 제거하면서 순서 유지
-    return [...new Set(order)];
+    return Array.from(new Set(order));
   } catch {
     return ["year", "month", "day"];
   }
